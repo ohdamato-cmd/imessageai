@@ -1,0 +1,53 @@
+# imessage-ai config
+#
+# SETUP (macOS):
+#   1. Install Ollama (https://ollama.com) and pull a model, e.g.
+#        ollama pull llama3.2
+#   2. Install this package:
+#        python3 -m pip install -e .
+#   3. Grant Full Disk Access to the terminal (or python binary) that will run
+#      the daemon: System Settings > Privacy & Security > Full Disk Access.
+#      Without it, chat.db is unreadable.
+#   4. The first time the daemon sends a reply, macOS will prompt to allow
+#      automation of Messages.app. Approve it.
+#   5. Copy this file to config.toml and edit, then run:
+#        imessage-ai --config config.toml
+#
+# To install as a background service, see launchd/com.user.imessageai.plist.
+
+# Senders allowed to talk to the LLM. Use the exact handle shown in Messages:
+# phone numbers in E.164 (+14155550123) or email addresses for iMessage IDs.
+# Any message from a sender not in this list is ignored.
+allowed_senders = [
+    # "+14155550123",
+    # "friend@example.com",
+]
+
+# Ollama HTTP endpoint.
+ollama_url = "http://localhost:11434"
+
+# Model tag as shown by `ollama list`.
+model = "llama3.2"
+
+# System prompt prepended to every conversation.
+system_prompt = """You are a helpful assistant chatting over iMessage.
+Keep replies short and conversational — a few sentences at most.
+Do not use markdown formatting; plain text only."""
+
+# How often (seconds) to poll chat.db for new messages.
+poll_interval = 2.0
+
+# Per-sender conversation memory, counted in messages (user + assistant).
+# Older turns are dropped.
+history_limit = 20
+
+# If set, only messages starting with this prefix trigger a reply, and the
+# prefix is stripped before sending to the LLM. Leave empty to respond to
+# every message from an allowed sender.
+trigger_prefix = ""
+
+# Where to persist state (last seen message rowid + per-sender history).
+state_path = "~/.local/state/imessage-ai/state.json"
+
+# If true, also reply in group chats (experimental). Default: DMs only.
+reply_to_groups = false

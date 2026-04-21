@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Install as a user LaunchAgent so the daemon runs whenever you're logged in.
+
+  1. Edit the three REPLACE_ME paths below.
+  2. cp launchd/com.user.imessageai.plist ~/Library/LaunchAgents/
+  3. launchctl load ~/Library/LaunchAgents/com.user.imessageai.plist
+  4. Tail the logs: tail -f ~/Library/Logs/imessage-ai.log
+
+  To stop: launchctl unload ~/Library/LaunchAgents/com.user.imessageai.plist
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.user.imessageai</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>REPLACE_ME/path/to/python3</string>
+    <string>-m</string>
+    <string>imessage_ai</string>
+    <string>--config</string>
+    <string>REPLACE_ME/path/to/config.toml</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>REPLACE_ME/path/to/imessageai</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/REPLACE_ME/Library/Logs/imessage-ai.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/REPLACE_ME/Library/Logs/imessage-ai.log</string>
+</dict>
+</plist>
